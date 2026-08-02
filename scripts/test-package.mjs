@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const directory = mkdtempSync(join(tmpdir(), 'content-types-lite-'));
+const expectedVersion = JSON.parse(readFileSync('package.json', 'utf8')).version;
 
 try {
     const packed = JSON.parse(
@@ -32,7 +33,7 @@ try {
     const packageJson = JSON.parse(
         readFileSync(join(directory, 'node_modules/content-types-lite/package.json'), 'utf8'),
     );
-    if (packageJson.version !== '1.8.0') {
+    if (packageJson.version !== expectedVersion) {
         throw new Error(`Packed unexpected version ${packageJson.version}`);
     }
 

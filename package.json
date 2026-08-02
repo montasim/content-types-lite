@@ -1,6 +1,6 @@
 {
     "name": "content-types-lite",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "description": "Tiny, type-safe HTTP media type constants and utilities for parsing, formatting, matching, and validation",
     "type": "module",
     "main": "./dist/index.cjs",
@@ -130,7 +130,7 @@
     "bugs": {
         "url": "https://github.com/montasim/content-types-lite/issues"
     },
-    "homepage": "https://github.com/montasim/content-types-lite#readme",
+    "homepage": "https://content-types-lite-demo.netlify.app",
     "publishConfig": {
         "access": "public",
         "provenance": true

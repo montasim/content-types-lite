@@ -4,6 +4,12 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-08-02
+
+### Changed
+
+- Pointed the npm package homepage to the live demo site.
+
 ## [1.8.0] - 2026-08-02
 
 ### Added
@@ -30,5 +36,6 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 - The frozen default export and all original key names remain available. Integrations that depend on the former `x-` YAML, MessagePack, or Protobuf values should migrate to `YAML_LEGACY`, `MSGPACK_LEGACY`, or `PROTOBUF_LEGACY` before adopting the canonical constants.
 
-[Unreleased]: https://github.com/montasim/content-types-lite/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/montasim/content-types-lite/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/montasim/content-types-lite/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/montasim/content-types-lite/compare/v1.7.5...v1.8.0
