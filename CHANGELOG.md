@@ -1,56 +1,34 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes are documented here. The project follows [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-03-27
+## [1.8.0] - 2026-08-02
 
 ### Added
 
-- Initial release of content-types-lite v2.0.0
-- Complete rewrite using modern TypeScript template
-- 39+ MIME type constants organized by category:
-    - **Text-Based (7)**: PLAIN_TEXT, HTML, CSS, CSV, XML, MARKDOWN, RICH_TEXT
-    - **Structured Data (7)**: JSON, XML_APP, YAML, FORM_URLENCODED, NDJSON, MSGPACK, PROTOBUF
-    - **Multipart & Form Data (7)**: MULTIPART_FORM_DATA, MULTIPART_MIXED, MULTIPART_ALTERNATIVE, MULTIPART_DIGEST, MULTIPART_RELATED, MULTIPART_SIGNED, MULTIPART_ENCRYPTED
-    - **Binary & File Upload (10)**: OCTET_STREAM, PDF, ZIP, GZIP, MSWORD, DOCX, EXCEL, XLSX, POWERPOINT, PPTX
-    - **Media (7)**: GIF, PNG, JPEG, WEBP, SVG, HEIF, AVIF
-    - **Streaming & Events (3)**: EVENT_STREAM, TAR, BZIP2
-- Named exports for individual constants (tree-shakeable)
-- Default export as frozen immutable object
-- TypeScript union type `ContentType` for type-safe access
-- Comprehensive JSDoc documentation with usage examples
-- Zero runtime dependencies
-- Dual ESM/CJS builds with tsup
-- Full TypeScript type definitions
-- Modern test suite using Node.js built-in test runner
-- CI/CD pipeline with GitHub Actions
-- ESLint + Prettier configuration
-- Git hooks with Husky and lint-staged
-- Conventional commit enforcement
+- Header parsing, formatting, normalization, matching, and semantic guard utilities.
+- Focused `constants`, `format`, `guards`, `match`, and `parse` subpath exports.
+- `ContentTypeName` and `MediaType` types derived directly from the constants.
+- Common API, audio, video, font, image, archive, and document media types.
+- Explicit legacy aliases for superseded or unregistered `x-` values.
+- ESM, CommonJS, public-type, package-shape, and size validation.
 
 ### Changed
 
-- **BREAKING**: Migrated from Jest to Node.js built-in test runner
-- **BREAKING**: Updated build tooling to use tsup
-- **BREAKING**: Improved type safety with explicit union types (instead of `keyof typeof`)
-- Enhanced documentation with usage examples and API reference tables
-- Reorganized constants by category for better discoverability
+- Corrected `YAML` to `application/yaml`, `MSGPACK` to `application/vnd.msgpack`, and `PROTOBUF` to `application/protobuf` according to the IANA registry.
+- Reworked the codebase into small, focused modules with a single constants source of truth.
+- Replaced the Creative Commons license with the software-friendly MIT license.
+- Cleaned and modernized package metadata, documentation, CI, and publishing.
 
-### Fixed
+### Deprecated
 
-- N/A (initial release)
+- `ContentType` is now a compatibility alias; use `ContentTypeName` for constant keys.
 
-### Documentation
+### Compatibility note
 
-- Complete README with installation, usage examples, and API reference
-- Contributing guidelines
-- Security policy
-- Industry-standard tooling documentation
+- The frozen default export and all original key names remain available. Integrations that depend on the former `x-` YAML, MessagePack, or Protobuf values should migrate to `YAML_LEGACY`, `MSGPACK_LEGACY`, or `PROTOBUF_LEGACY` before adopting the canonical constants.
 
-[Unreleased]: https://github.com/montasim/content-types-lite/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/montasim/content-types-lite/releases/tag/v2.0.0
+[Unreleased]: https://github.com/montasim/content-types-lite/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/montasim/content-types-lite/compare/v1.7.5...v1.8.0

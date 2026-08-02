@@ -13,8 +13,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Lock files (using npm)
-package-lock.json
+# Other package-manager lock files (this project commits package-lock.json)
 pnpm-lock.yaml
 yarn.lock
 bun.lockb

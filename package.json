@@ -1,7 +1,7 @@
 {
     "name": "content-types-lite",
-    "version": "2.0.0",
-    "description": "A lightweight, immutable collection of common MIME types for TypeScript and JavaScript applications",
+    "version": "1.8.0",
+    "description": "Tiny, type-safe HTTP media type constants and utilities for parsing, formatting, matching, and validation",
     "type": "module",
     "main": "./dist/index.cjs",
     "module": "./dist/index.js",
@@ -13,90 +13,135 @@
                 "default": "./dist/index.js"
             },
             "require": {
-                "types": "./dist/index.d.ts",
+                "types": "./dist/index.d.cts",
                 "default": "./dist/index.cjs"
             }
-        }
+        },
+        "./constants": {
+            "import": {
+                "types": "./dist/constants.d.ts",
+                "default": "./dist/constants.js"
+            },
+            "require": {
+                "types": "./dist/constants.d.cts",
+                "default": "./dist/constants.cjs"
+            }
+        },
+        "./format": {
+            "import": {
+                "types": "./dist/format.d.ts",
+                "default": "./dist/format.js"
+            },
+            "require": {
+                "types": "./dist/format.d.cts",
+                "default": "./dist/format.cjs"
+            }
+        },
+        "./guards": {
+            "import": {
+                "types": "./dist/guards.d.ts",
+                "default": "./dist/guards.js"
+            },
+            "require": {
+                "types": "./dist/guards.d.cts",
+                "default": "./dist/guards.cjs"
+            }
+        },
+        "./match": {
+            "import": {
+                "types": "./dist/match.d.ts",
+                "default": "./dist/match.js"
+            },
+            "require": {
+                "types": "./dist/match.d.cts",
+                "default": "./dist/match.cjs"
+            }
+        },
+        "./parse": {
+            "import": {
+                "types": "./dist/parse.d.ts",
+                "default": "./dist/parse.js"
+            },
+            "require": {
+                "types": "./dist/parse.d.cts",
+                "default": "./dist/parse.cjs"
+            }
+        },
+        "./package.json": "./package.json"
     },
     "files": [
         "dist",
+        "CHANGELOG.md",
         "README.md",
         "LICENSE"
     ],
+    "sideEffects": false,
+    "engines": {
+        "node": ">=18.17"
+    },
     "scripts": {
         "build": "tsup",
         "dev": "tsup --watch",
-        "test": "npm run build && node --test test/index.test.js",
-        "prepublishOnly": "npm run build && npm test",
+        "clean": "tsup --clean",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run build && node --test test/*.test.js test/*.test.cjs && npm run test:types",
+        "test:types": "tsc --noEmit -p test/types/tsconfig.json",
+        "test:package": "node scripts/test-package.mjs",
         "lint": "eslint .",
-        "lint:fix": "eslint . --fix",
         "format": "prettier --check .",
         "format:fix": "prettier --write .",
-        "commit": "git-cz",
-        "prepare": "husky",
-        "release": "standard-version"
+        "publint": "publint --pack=false --strict",
+        "size": "node scripts/check-size.mjs",
+        "attw": "attw --pack . --profile node16",
+        "check": "npm run lint && npm run format && npm run typecheck && npm test && npm run publint && npm run size && npm run test:package",
+        "prepack": "npm run build",
+        "prepublishOnly": "npm run check && npm run attw"
     },
     "keywords": [
-        "content types",
+        "content-type",
         "content-types",
-        "MIME types",
-        "media types",
-        "file types",
-        "content type constants",
-        "HTTP content types",
-        "TypeScript content types",
-        "JavaScript content types",
-        "immutable content types",
-        "lightweight",
-        "content-types-lite",
+        "mime",
+        "mime-type",
+        "media-type",
+        "http",
+        "headers",
         "typescript",
-        "utility",
-        "library"
+        "constants",
+        "parser",
+        "formatter",
+        "validation",
+        "content-negotiation",
+        "json",
+        "xml",
+        "zero-dependency",
+        "esm",
+        "commonjs"
     ],
     "author": {
-        "name": "Mohammad Montasim -Al- Mamun Shuvo",
-        "portfolio": "https://montasim-dev.web.app/",
-        "contact": {
-            "email": "montasimmamun@gmail.com",
-            "mobile": "+8801722815469"
-        },
-        "social": {
-            "linkedIn": "https://www.linkedin.com/in/montasim",
-            "gitHub": "https://github.com/montasim"
-        }
+        "name": "Mohammad Montasim-Al-Mamun Shuvo",
+        "email": "montasimmamun@gmail.com",
+        "url": "https://montasim-dev.web.app/"
     },
-    "license": "CC-BY-NC-ND-4.0",
+    "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/montasim/content-types-lite.git"
+        "url": "git+https://github.com/montasim/content-types-lite.git"
     },
     "bugs": {
         "url": "https://github.com/montasim/content-types-lite/issues"
     },
     "homepage": "https://github.com/montasim/content-types-lite#readme",
-    "demo": "https://content-types-lite-demo.netlify.app/",
-    "devDependencies": {
-        "@commitlint/cli": "20.5.0",
-        "@commitlint/config-conventional": "20.5.0",
-        "@typescript-eslint/eslint-plugin": "^8.0.0",
-        "@typescript-eslint/parser": "^8.0.0",
-        "commitizen": "4.3.1",
-        "cz-conventional-changelog": "^3.3.0",
-        "eslint": "10.1.0",
-        "eslint-config-prettier": "10.1.8",
-        "eslint-plugin-eslint-comments": "^3.2.0",
-        "eslint-plugin-prettier": "5.5.5",
-        "husky": "^9.0.0",
-        "lint-staged": "16.4.0",
-        "prettier": "^3.0.0",
-        "standard-version": "9.5.0",
-        "tsup": "^8.0.0",
-        "typescript": "^5.3.0",
-        "typescript-eslint": "8.57.2"
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
     },
-    "config": {
-        "commitizen": {
-            "path": "./node_modules/cz-conventional-changelog"
-        }
+    "devDependencies": {
+        "@arethetypeswrong/cli": "^0.18.2",
+        "eslint": "^9.39.0",
+        "prettier": "^3.6.2",
+        "publint": "^0.3.15",
+        "tsup": "^8.5.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.46.1"
     }
 }

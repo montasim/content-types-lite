@@ -1,105 +1,43 @@
-# Contributing to content-types-lite
+# Contributing
 
-Thank you for your interest in contributing! We appreciate your help.
+Thank you for helping improve `content-types-lite`.
 
-## Development Setup
+## Setup
 
-1. Clone and install:
-
-    ```bash
-    git clone https://github.com/montasim/content-types-lite.git
-    cd content-types-lite
-    npm install
-    ```
-
-2. Create a feature branch:
-
-    ```bash
-    git checkout -b feature/your-feature-name
-    ```
-
-3. Make changes and test:
-
-    ```bash
-    npm run build    # Build the package
-    npm test         # Run tests
-    npm run lint     # Check code quality
-    npm run format   # Check formatting
-    ```
-
-## Development Workflow
-
-### Making Changes
-
-1. **Write tests first** - Follow TDD principles
-2. **Implement your changes** - Keep code simple and focused
-3. **Add JSDoc comments** - Document public APIs with examples
-4. **Update tests** - Ensure all tests pass
-5. **Update documentation** - Update README if needed
-
-### Code Style
-
-- Use TypeScript for all code
-- Follow existing formatting (Prettier)
-- Add JSDoc comments for public APIs
-- Keep constants organized by category
-- Use descriptive constant names (SCREAMING_SNAKE_CASE)
-
-### Commit Messages
-
-We use [conventional commits](https://www.conventionalcommits.org/):
-
-- `feat: add new content type`
-- `fix: resolve incorrect MIME type`
-- `docs: update readme`
-- `test: add tests for new constants`
-- `refactor: reorganize content type categories`
-
-Use `npm run commit` for an interactive commit experience.
-
-## Pull Requests
-
-1. **Keep PRs focused** - One feature or fix per PR
-2. **Update tests** - Ensure all tests pass
-3. **Update docs** - Update README/CHANGELOG if needed
-4. **Follow conventions** - Use conventional commits
-5. **Be patient** - We'll review as soon as possible
-
-### PR Checklist
-
-- [ ] Tests pass (`npm test`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Formatting passes (`npm run format`)
-- [ ] Added tests for new functionality
-- [ ] Updated documentation
-- [ ] Updated CHANGELOG.md (if applicable)
-
-## Project Structure
-
-```
-content-types-lite/
-├── src/              # Source code
-│   └── index.ts      # Content type constants
-├── test/             # Test files
-│   └── index.test.js # Test suite
-├── dist/             # Build output (generated)
-├── docs/             # Documentation (ignored in git)
-├── package.json
-├── tsconfig.json
-├── tsup.config.ts
-└── README.md
+```sh
+git clone https://github.com/montasim/content-types-lite.git
+cd content-types-lite
+npm ci
+npm run check
 ```
 
-## Adding New Content Types
+Node.js 18.17 or newer is required.
 
-Before adding new content types, please open an issue to discuss:
+## Changes
 
-- The use case
-- Standard MIME type reference
-- Appropriate category placement
+- Keep modules focused and the runtime dependency-free.
+- Add runtime tests for behavior and compile-time tests for public types.
+- Update the README and changelog when public behavior changes.
+- Use conventional commit messages where practical.
+- Do not edit generated files in `dist`.
 
-This helps ensure the new content type fits the project's goals and follows MIME type standards.
+## Adding a media type
 
-## Questions?
+Open an issue or pull request that includes:
 
-Feel free to open an issue with any questions!
+1. A concrete developer use case.
+2. The IANA registration or defining specification.
+3. Whether the value is registered, vendor-specific, superseded, or merely common in deployed systems.
+4. Tests and documentation.
+
+Registered values should use their canonical spelling. Unregistered or superseded values must have an explicit name such as `_LEGACY` unless preserving an existing public API requires otherwise.
+
+This package is curated rather than comprehensive. A type should be broadly useful in HTTP applications; obscure extension mappings belong in a full MIME database.
+
+## Pull request checklist
+
+- [ ] `npm run check` passes.
+- [ ] `npm run attw` passes.
+- [ ] Public behavior and types are tested.
+- [ ] Documentation and changelog are updated.
+- [ ] No unrelated generated or editor files are included.
