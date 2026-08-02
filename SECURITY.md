@@ -1,34 +1,15 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 2.0.x   | :white_check_mark: |
+Only the latest published version receives security fixes.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you discover a security vulnerability, please send an email to the package maintainer.
+Please use [GitHub private vulnerability reporting](https://github.com/montasim/content-types-lite/security/advisories/new). If that is unavailable, email `montasimmamun@gmail.com` with reproduction steps and expected impact.
 
-Please include:
+Do not disclose a vulnerability publicly until a fix is available. You should receive an acknowledgement within 72 hours.
 
-- Description of the vulnerability
-- Steps to reproduce
-- Potential impact
-- Suggested fix (if known)
+## Security model
 
-We will respond within 48 hours and provide regular updates on our progress.
-
-## Security Best Practices
-
-This package is a utility library with no network or file system access. It provides immutable MIME type constants and does not execute dynamic code. However, we recommend:
-
-- Keep dependencies updated
-- Use `npm audit` to check for vulnerabilities
-- Review the code before using in production-critical applications
-
-## Security-Related Issues
-
-For security vulnerabilities, please **DO NOT** open a public issue. Instead, send an email directly to the maintainer.
-
-For non-sensitive security questions or concerns, feel free to open an issue.
+The package has no runtime dependencies and performs no network or filesystem access. Formatting rejects control characters to prevent header injection. Parsing returns `null` for malformed or ambiguous input and never treats header data as trusted application data.

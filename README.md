@@ -1,227 +1,165 @@
 # content-types-lite
 
-> A lightweight, immutable collection of common MIME types for TypeScript and JavaScript applications
+[![npm version](https://img.shields.io/npm/v/content-types-lite.svg)](https://www.npmjs.com/package/content-types-lite)
+[![CI](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/content-types-lite.svg)](LICENSE)
 
-[![npm version](https://badge.fury.io/js/content-types-lite.svg)](https://www.npmjs.com/package/content-types-lite)
-[![License: CC-BY-NC-ND-4.0](https://img.shields.io/badge/License-CC--BY--NC--ND--4.0-blue.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
-[![Demo](https://img.shields.io/badge/Demo-Live-green.svg)](https://content-types-lite-demo.netlify.app/)
+Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaScript. It provides a curated set of common values—not a large file-extension database—and focused helpers for working with `Content-Type` headers.
 
-## Features
+- Zero runtime dependencies
+- Literal TypeScript types derived from one source of truth
+- ESM and CommonJS builds
+- Root and tree-shakeable subpath exports
+- Safe parsing and formatting of header parameters
+- Wildcard and structured-suffix matching
+- IANA-registered values with clearly named legacy aliases
 
-- 📦 **Zero dependencies**: Lightweight and fast
-- 🔒 **Type-safe**: Full TypeScript support with union types
-- 🧪 **Well-tested**: Comprehensive test coverage with Node.js test runner
-- 📝 **Well-documented**: Full JSDoc comments with examples
-- 🌲 **Tree-shakeable**: Import only what you need
-- 🔄 **Dual ESM/CJS**: Works in Node.js and modern browsers
-- ❄️ **Immutable**: All constants are frozen to prevent modification
-- 📋 **Categorized**: Content types organized by category
+## Install
 
-## Installation
-
-```bash
-# npm
+```sh
 npm install content-types-lite
-
-# yarn
-yarn add content-types-lite
-
-# pnpm
-pnpm add content-types-lite
-
-# bun
-bun add content-types-lite
 ```
 
-## Quick Start
+Requires Node.js 18.17 or newer when used in Node. The ESM build also works in modern browsers and bundlers.
 
-```typescript
-import contentTypes, { ContentType } from 'content-types-lite';
+## Quick start
 
-// Named imports (tree-shakeable)
-import { JSON, HTML, PDF } from 'content-types-lite';
+```ts
+import contentTypes, {
+    JSON,
+    formatContentType,
+    isJsonLike,
+    matchesMediaType,
+    parseContentType,
+} from 'content-types-lite';
 
-// Default export
-console.log(contentTypes.JSON); // 'application/json'
+JSON; // 'application/json'
+contentTypes.PDF; // 'application/pdf'
 
-// Type-safe access
-const type: ContentType = 'JSON';
-console.log(contentTypes[type]); // 'application/json'
+formatContentType(JSON, { charset: 'utf-8' });
+// 'application/json; charset=utf-8'
 
-// Direct import
-import { PLAIN_TEXT } from 'content-types-lite';
-console.log(PLAIN_TEXT); // 'text/plain'
+parseContentType('Application/Problem+JSON; charset="utf-8"');
+// { type: 'application/problem+json', parameters: { charset: 'utf-8' } }
+
+isJsonLike('application/problem+json'); // true
+matchesMediaType('application/problem+json', 'application/*+json'); // true
 ```
 
-### CommonJS
+CommonJS is supported:
 
-```javascript
-const contentTypes = require('content-types-lite');
+```js
+const { JSON, withCharset } = require('content-types-lite');
 
-console.log(contentTypes.JSON); // 'application/json'
+withCharset(JSON); // 'application/json; charset=utf-8'
 ```
 
-## API Reference
+## Constants and types
 
-### Text-Based Content Types
+Named constants use literal types. The default export is a frozen object for compatibility with 1.x.
 
-| Constant     | MIME Type       | Description                |
-| ------------ | --------------- | -------------------------- |
-| `PLAIN_TEXT` | `text/plain`    | Plain text format          |
-| `HTML`       | `text/html`     | HyperText Markup Language  |
-| `CSS`        | `text/css`      | Cascading Style Sheets     |
-| `CSV`        | `text/csv`      | Comma-separated values     |
-| `XML`        | `text/xml`      | Extensible Markup Language |
-| `MARKDOWN`   | `text/markdown` | Markdown text format       |
-| `RICH_TEXT`  | `text/richtext` | Rich Text Format           |
+```ts
+import contentTypes, { type ContentTypeName, type MediaType, JSON } from 'content-types-lite';
 
-### Structured Data Formats
+const name: ContentTypeName = 'JSON';
+const value: MediaType = JSON;
 
-| Constant          | MIME Type                           | Description              |
-| ----------------- | ----------------------------------- | ------------------------ |
-| `JSON`            | `application/json`                  | JSON format              |
-| `XML_APP`         | `application/xml`                   | XML for application data |
-| `YAML`            | `application/x-yaml`                | YAML format              |
-| `FORM_URLENCODED` | `application/x-www-form-urlencoded` | URL-encoded form data    |
-| `NDJSON`          | `application/x-ndjson`              | Newline-delimited JSON   |
-| `MSGPACK`         | `application/x-msgpack`             | MessagePack format       |
-| `PROTOBUF`        | `application/x-protobuf`            | Protocol Buffers         |
-
-### Multipart & Form Data
-
-| Constant                | MIME Type               | Description                 |
-| ----------------------- | ----------------------- | --------------------------- |
-| `MULTIPART_FORM_DATA`   | `multipart/form-data`   | Multipart form data         |
-| `MULTIPART_MIXED`       | `multipart/mixed`       | Multipart mixed content     |
-| `MULTIPART_ALTERNATIVE` | `multipart/alternative` | Alternative representations |
-| `MULTIPART_DIGEST`      | `multipart/digest`      | Digest-multipart format     |
-| `MULTIPART_RELATED`     | `multipart/related`     | Related multipart format    |
-| `MULTIPART_SIGNED`      | `multipart/signed`      | Signed multipart data       |
-| `MULTIPART_ENCRYPTED`   | `multipart/encrypted`   | Encrypted multipart data    |
-
-### Binary & File Upload Content Types
-
-| Constant       | MIME Type                                                                   | Description                       |
-| -------------- | --------------------------------------------------------------------------- | --------------------------------- |
-| `OCTET_STREAM` | `application/octet-stream`                                                  | Generic binary data               |
-| `PDF`          | `application/pdf`                                                           | Portable Document Format          |
-| `ZIP`          | `application/zip`                                                           | ZIP compressed file               |
-| `GZIP`         | `application/gzip`                                                          | Gzip compressed file              |
-| `MSWORD`       | `application/msword`                                                        | Microsoft Word document           |
-| `DOCX`         | `application/vnd.openxmlformats-officedocument.wordprocessingml.document`   | Microsoft Word (XML)              |
-| `EXCEL`        | `application/vnd.ms-excel`                                                  | Microsoft Excel spreadsheet       |
-| `XLSX`         | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`         | Microsoft Excel (XML)             |
-| `POWERPOINT`   | `application/vnd.ms-powerpoint`                                             | Microsoft PowerPoint presentation |
-| `PPTX`         | `application/vnd.openxmlformats-officedocument.presentationml.presentation` | Microsoft PowerPoint (XML)        |
-
-### Media Content Types
-
-| Constant | MIME Type       | Description                  |
-| -------- | --------------- | ---------------------------- |
-| `GIF`    | `image/gif`     | GIF image format             |
-| `PNG`    | `image/png`     | PNG image format             |
-| `JPEG`   | `image/jpeg`    | JPEG image format            |
-| `WEBP`   | `image/webp`    | WebP image format            |
-| `SVG`    | `image/svg+xml` | Scalable Vector Graphics     |
-| `HEIF`   | `image/heif`    | High-Efficiency Image Format |
-| `AVIF`   | `image/avif`    | AVIF image format            |
-
-### Streaming & Event Content Types
-
-| Constant       | MIME Type             | Description           |
-| -------------- | --------------------- | --------------------- |
-| `EVENT_STREAM` | `text/event-stream`   | Server-Sent Events    |
-| `TAR`          | `application/x-tar`   | TAR archive format    |
-| `BZIP2`        | `application/x-bzip2` | Bzip2 compressed file |
-
-## TypeScript Support
-
-The package exports a `ContentType` union type for type-safe access:
-
-```typescript
-import type { ContentType } from 'content-types-lite';
-import contentTypes from 'content-types-lite';
-
-function getMimeType(type: ContentType): string {
-    return contentTypes[type];
-}
-
-const json = getMimeType('JSON'); // 'application/json'
-const html = getMimeType('HTML'); // 'text/html'
-
-// Type error: Argument of type '"INVALID"' is not assignable to parameter of type 'ContentType'
-const invalid = getMimeType('INVALID');
+contentTypes[name]; // inferred as 'application/json' | ...
 ```
 
-## Immutability
+`ContentType` remains as a deprecated alias of `ContentTypeName` for compatibility.
 
-All exported constants and the default export object are frozen using `Object.freeze()` to prevent accidental modifications:
+The collection includes common text, structured data, multipart, document, archive, image, audio, video, and font types. Browse the typed `contentTypes` object in your editor for the complete list.
 
-```typescript
-import contentTypes from 'content-types-lite';
+### Canonical and legacy values
 
-// This will throw an error in strict mode
-contentTypes.JSON = 'text/plain'; // TypeError: Cannot assign to read only property
+Canonical constants follow the [IANA Media Types registry](https://www.iana.org/assignments/media-types/media-types.xhtml):
+
+| Constant   | Value                     |
+| ---------- | ------------------------- |
+| `YAML`     | `application/yaml`        |
+| `MSGPACK`  | `application/vnd.msgpack` |
+| `PROTOBUF` | `application/protobuf`    |
+
+Older values remain available when integrating with systems that require them:
+
+| Constant          | Value                    |
+| ----------------- | ------------------------ |
+| `YAML_LEGACY`     | `application/x-yaml`     |
+| `MSGPACK_LEGACY`  | `application/x-msgpack`  |
+| `PROTOBUF_LEGACY` | `application/x-protobuf` |
+| `NDJSON`          | `application/x-ndjson`   |
+
+## Formatting
+
+```ts
+import { formatContentType, normalizeContentType, withCharset } from 'content-types-lite/format';
+
+withCharset('text/html');
+// 'text/html; charset=utf-8'
+
+formatContentType('text/plain', { title: 'hello world' });
+// 'text/plain; title="hello world"'
+
+normalizeContentType('Text/HTML; Charset="utf-8"');
+// 'text/html; charset=utf-8'
 ```
+
+Invalid names, media types, and control characters throw `TypeError` during formatting. This prevents malformed values and header injection.
+
+## Parsing
+
+```ts
+import { getMediaType, parseContentType } from 'content-types-lite/parse';
+
+parseContentType('text/html; charset=utf-8');
+// { type: 'text/html', parameters: { charset: 'utf-8' } }
+
+getMediaType('Text/HTML; Charset=UTF-8');
+// 'text/html'
+
+parseContentType('invalid');
+// null
+```
+
+Parsing is strict and side-effect free. Duplicate parameters and malformed quoted strings return `null`.
+
+## Matching and guards
+
+```ts
+import { isJsonLike, isTextual } from 'content-types-lite/guards';
+import { matchesMediaType } from 'content-types-lite/match';
+
+matchesMediaType('image/avif', 'image/*'); // true
+matchesMediaType('application/problem+json', 'application/*+json'); // true
+isJsonLike('application/vnd.api+json'); // true
+isTextual('application/yaml'); // true
+```
+
+Available guards are `isContentType`, `isJsonLike`, `isXmlLike`, `isTextual`, `isImage`, `isAudio`, and `isVideo`.
+
+## Multipart form data
+
+In browsers, do not manually set `Content-Type: multipart/form-data` when sending a `FormData` body. Let `fetch` or `XMLHttpRequest` generate the header so its required boundary matches the encoded body.
+
+The constant is intended for parsing, matching, server-side generation where a boundary is supplied separately, and integrations that explicitly require the bare media type.
+
+## Package scope
+
+This package intentionally does not infer a media type from a filename or inspect file contents. Use a comprehensive MIME database or file-signature detector for those jobs. `content-types-lite` focuses on common HTTP values and correct header handling.
 
 ## Development
 
-### Setup
-
-```bash
-# Install dependencies
-npm install
-
-# Build the package
-npm run build
-
-# Run tests
-npm test
-
-# Run linter
-npm run lint
-
-# Fix linting issues
-npm run lint:fix
-
-# Format code
-npm run format:fix
+```sh
+npm ci
+npm run check
+npm run attw
 ```
 
-### Scripts
+`npm run check` runs linting, formatting, static type checks, runtime tests, public type tests, builds, and package validation.
 
-- `npm run build` - Build the package
-- `npm run dev` - Build in watch mode
-- `npm test` - Run tests
-- `npm run lint` - Check code with ESLint
-- `npm run lint:fix` - Fix ESLint issues
-- `npm run format` - Check code formatting with Prettier
-- `npm run format:fix` - Fix code formatting with Prettier
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and media-type inclusion rules.
 
 ## License
 
-This project is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC-BY-NC-ND-4.0).
-
-See the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/montasim/content-types-lite/issues)
-- **Documentation**: [GitHub Repository](https://github.com/montasim/content-types-lite)
-
-## Author
-
-**Mohammad Montasim -Al- Mamun Shuvo**
-
-- Portfolio: [https://montasim-dev.web.app/](https://montasim-dev.web.app/)
-- LinkedIn: [https://www.linkedin.com/in/montasim](https://www.linkedin.com/in/montasim)
-- GitHub: [https://github.com/montasim](https://github.com/montasim)
-
-## Acknowledgments
-
-This package was inspired by the need for a lightweight, type-safe way to work with MIME types in TypeScript and JavaScript applications.
+[MIT](LICENSE) © Mohammad Montasim-Al-Mamun Shuvo
