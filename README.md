@@ -1,9 +1,11 @@
+[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+
 # content-types-lite
 
 [![npm version](https://img.shields.io/npm/v/content-types-lite.svg)](https://www.npmjs.com/package/content-types-lite)
 [![CI](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/content-types-lite.svg)](LICENSE)
-[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+
 
 Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaScript. It provides a curated set of common values—not a large file-extension database—and focused helpers for working with `Content-Type` headers.
 
