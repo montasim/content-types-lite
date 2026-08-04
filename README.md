@@ -166,6 +166,10 @@ This package intentionally does not infer a media type from a filename or inspec
 
 The package supports Node.js 18.17 or newer, ESM and CommonJS consumers, modern browser bundlers, and TypeScript. It has no runtime dependencies and marks its modules as side-effect free. Subpath imports can keep consumers from importing APIs they do not use.
 
+## Configuration
+
+The package requires no environment variables, accounts, network services, persistent storage, or initialization. Import the root entry point for convenience or a documented subpath to limit the API surface visible to a module. Charset and other header parameters are supplied explicitly to the formatting helpers.
+
 ## Versioning and safety
 
 Review [CHANGELOG.md](CHANGELOG.md) before upgrading. Compatibility aliases are retained when practical and marked deprecated in the public types before removal.
@@ -175,6 +179,8 @@ Parsing and validation only establish that a header is syntactically valid or be
 ## Development
 
 ```sh
+git clone https://github.com/montasim/content-types-lite.git
+cd content-types-lite
 npm ci
 npm run check
 npm run attw
@@ -202,6 +208,8 @@ npm run attw
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and media-type inclusion rules.
 
 Use [GitHub Issues](https://github.com/montasim/content-types-lite/issues) for reproducible bugs and focused API proposals.
+
+The repository provides dedicated contribution and security policies but does not currently include a separate `CODE_OF_CONDUCT.md`. Keep discussion technical and respectful, and follow [CONTRIBUTING.md](CONTRIBUTING.md) for proposed media-type additions.
 
 ## Documentation map
 
