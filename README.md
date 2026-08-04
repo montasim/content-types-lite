@@ -178,6 +178,8 @@ Parsing and validation only establish that a header is syntactically valid or be
 
 ## Development
 
+Package consumers can use Node.js 18.17 or newer. Contributors need Node.js 20 or newer because the current Are the Types Wrong? development tool requires it; the repository's `.nvmrc` and `.node-version` select Node.js 22. Use the repository-selected version when running the full validation sequence.
+
 ```sh
 git clone https://github.com/montasim/content-types-lite.git
 cd content-types-lite
