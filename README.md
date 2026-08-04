@@ -1,13 +1,13 @@
-[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
-
 # content-types-lite
 
 [![npm version](https://img.shields.io/npm/v/content-types-lite.svg)](https://www.npmjs.com/package/content-types-lite)
 [![CI](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/content-types-lite.svg)](LICENSE)
-
+[![Support on SupportKori](https://img.shields.io/badge/support-SupportKori-FFDD00)](https://www.supportkori.com/montasim)
 
 Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaScript. It provides a curated set of common values—not a large file-extension database—and focused helpers for working with `Content-Type` headers.
+
+**[Try the interactive playground](https://content-types-lite-demo.netlify.app/playground)** · **[Read the live documentation](https://content-types-lite-demo.netlify.app/docs)**
 
 - Zero runtime dependencies
 - Literal TypeScript types derived from one source of truth
@@ -151,6 +151,25 @@ The constant is intended for parsing, matching, server-side generation where a b
 
 This package intentionally does not infer a media type from a filename or inspect file contents. Use a comprehensive MIME database or file-signature detector for those jobs. `content-types-lite` focuses on common HTTP values and correct header handling.
 
+## Entry points and compatibility
+
+| Import                         | Purpose                                  |
+| ------------------------------ | ---------------------------------------- |
+| `content-types-lite`           | Constants, types, and all public helpers |
+| `content-types-lite/constants` | Constants and literal types only         |
+| `content-types-lite/format`    | Formatting and normalization             |
+| `content-types-lite/parse`     | Strict header parsing                    |
+| `content-types-lite/match`     | Exact, wildcard, and suffix matching     |
+| `content-types-lite/guards`    | Category and structured-format guards    |
+
+The package supports Node.js 18.17 or newer, ESM and CommonJS consumers, modern browser bundlers, and TypeScript. It has no runtime dependencies and marks its modules as side-effect free. Subpath imports can keep consumers from importing APIs they do not use.
+
+## Versioning and safety
+
+Review [CHANGELOG.md](CHANGELOG.md) before upgrading. Compatibility aliases are retained when practical and marked deprecated in the public types before removal.
+
+Parsing and validation only establish that a header is syntactically valid or belongs to this package's curated set. They do not prove that a payload matches its declared media type. Treat headers from untrusted clients as untrusted input, enforce size limits, and validate the payload with format-appropriate tooling. Report security concerns through [SECURITY.md](SECURITY.md).
+
 ## Development
 
 ```sh
@@ -162,6 +181,8 @@ npm run attw
 `npm run check` runs linting, formatting, static type checks, runtime tests, public type tests, builds, and package validation.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and media-type inclusion rules.
+
+Use [GitHub Issues](https://github.com/montasim/content-types-lite/issues) for reproducible bugs and focused API proposals.
 
 ## Support
 
