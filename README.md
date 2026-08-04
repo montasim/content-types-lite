@@ -9,6 +9,8 @@ Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaS
 
 **[Try the interactive playground](https://content-types-lite-demo.netlify.app/playground)** · **[Read the live documentation](https://content-types-lite-demo.netlify.app/docs)**
 
+## Why content-types-lite?
+
 - Zero runtime dependencies
 - Literal TypeScript types derived from one source of truth
 - ESM and CommonJS builds
@@ -180,15 +182,53 @@ npm run attw
 
 `npm run check` runs linting, formatting, static type checks, runtime tests, public type tests, builds, and package validation.
 
+### Commands
+
+| Command                | Purpose                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run build`        | Build every ESM/CommonJS entry point and declaration file      |
+| `npm run dev`          | Rebuild package output in watch mode                           |
+| `npm run typecheck`    | Type-check source without emitting files                       |
+| `npm test`             | Build, run ESM/CommonJS runtime tests, and verify public types |
+| `npm run lint`         | Check source and configuration with ESLint                     |
+| `npm run format`       | Verify Prettier formatting                                     |
+| `npm run publint`      | Validate npm package metadata and exports                      |
+| `npm run size`         | Enforce the repository's package-size budget                   |
+| `npm run test:package` | Smoke-test the packed public surface                           |
+| `npm run attw`         | Validate type resolution with Are the Types Wrong?             |
+| `npm run check`        | Run the complete quality and package-validation sequence       |
+| `npm run clean`        | Remove generated build output                                  |
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and media-type inclusion rules.
 
 Use [GitHub Issues](https://github.com/montasim/content-types-lite/issues) for reproducible bugs and focused API proposals.
+
+## Documentation map
+
+- [Live API documentation](https://content-types-lite-demo.netlify.app/docs)
+- [Interactive header playground](https://content-types-lite-demo.netlify.app/playground)
+- [Constants and types](#constants-and-types)
+- [Formatting](#formatting), [parsing](#parsing), and [matching/guards](#matching-and-guards)
+- [Package entry points](#entry-points-and-compatibility)
+- [Release history](CHANGELOG.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
+## Release status
+
+The package is published on npm. It declares Node.js 18.17 or newer; CI runs runtime tests on Node.js 20, 22, and 24 and separately validates formatting, linting, types, package size, exports, and the packed artifact. GitHub releases verify that the release tag matches `package.json`, re-run the full checks and type-resolution audit, and publish with npm provenance.
 
 ## Support
 
 If this project has been useful, you can support its continued maintenance:
 
 [![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+
+Funding is optional and helps maintain standards research, compatibility tests, documentation, and publishing infrastructure.
+
+## Author
+
+Created and maintained by [Mohammad Montasim-Al-Mamun Shuvo](https://github.com/montasim).
 
 ## License
 
