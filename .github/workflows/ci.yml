@@ -41,5 +41,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: npm install --ignore-scripts --no-package-lock
         working-directory: packages/content-types-lite
-      - run: npm test
+      - run: npm run build
+        working-directory: packages/content-types-lite
+      - run: node --test test/*.test.js test/*.test.cjs
+        working-directory: packages/content-types-lite
+      - run: npm run test:types
         working-directory: packages/content-types-lite
