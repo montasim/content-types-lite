@@ -7,7 +7,7 @@
 
 Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaScript. It provides a curated set of common values—not a large file-extension database—and focused helpers for working with `Content-Type` headers.
 
-**[Try the interactive playground](https://content-types-lite-demo.netlify.app/playground)** · **[Read the live documentation](https://content-types-lite-demo.netlify.app/docs)**
+**[Try the interactive playground](https://content-types-lite.netlify.app/playground)** · **[Read the live documentation](https://content-types-lite.netlify.app/docs)**
 
 ## Why content-types-lite?
 
@@ -210,8 +210,8 @@ The repository provides dedicated contribution and security policies but does no
 
 ## Documentation map
 
-- [Live API documentation](https://content-types-lite-demo.netlify.app/docs)
-- [Interactive header playground](https://content-types-lite-demo.netlify.app/playground)
+- [Live API documentation](https://content-types-lite.netlify.app/docs)
+- [Interactive header playground](https://content-types-lite.netlify.app/playground)
 - [Constants and types](#constants-and-types)
 - [Formatting](#formatting), [parsing](#parsing), and [matching/guards](#matching-and-guards)
 - [Package entry points](#entry-points-and-compatibility)

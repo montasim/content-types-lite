@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'content-types-lite - Type-safe HTTP Content-Type utilities',
   description:
     'Tiny, type-safe HTTP media type constants and utilities for parsing, formatting, matching, and validating Content-Type headers.',
-  url: 'https://content-types-lite-demo.netlify.app',
+  url: 'https://content-types-lite.netlify.app',
   repository: 'https://github.com/montasim/content-types-lite',
   demoRepository: 'https://github.com/montasim/content-types-lite',
   npm: 'https://www.npmjs.com/package/content-types-lite',

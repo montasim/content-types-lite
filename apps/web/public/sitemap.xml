@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://content-types-lite-demo.netlify.app/</loc>
+    <loc>https://content-types-lite.netlify.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://content-types-lite-demo.netlify.app/docs</loc>
+    <loc>https://content-types-lite.netlify.app/docs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://content-types-lite-demo.netlify.app/playground</loc>
+    <loc>https://content-types-lite.netlify.app/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -131,7 +131,7 @@
     "bugs": {
         "url": "https://github.com/montasim/content-types-lite/issues"
     },
-    "homepage": "https://content-types-lite-demo.netlify.app",
+    "homepage": "https://content-types-lite.netlify.app",
     "publishConfig": {
         "access": "public",
         "provenance": true
