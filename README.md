@@ -2,244 +2,126 @@
 
 [![npm version](https://img.shields.io/npm/v/content-types-lite.svg)](https://www.npmjs.com/package/content-types-lite)
 [![CI](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/montasim/content-types-lite/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/content-types-lite.svg)](LICENSE)
-[![Support on SupportKori](https://img.shields.io/badge/support-SupportKori-FFDD00)](https://www.supportkori.com/montasim)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Support on SupportKori](https://img.shields.io/badge/Support-SupportKori-FFDD00)](https://www.supportkori.com/montasim)
 
-Tiny, type-safe HTTP media type constants and utilities for TypeScript and JavaScript. It provides a curated set of common values—not a large file-extension database—and focused helpers for working with `Content-Type` headers.
+A pnpm monorepo for the zero-dependency `content-types-lite` TypeScript package and its interactive TanStack Start documentation and playground. Keeping both workspaces together means the website exercises the local package on every check and build, so implementation, examples, and documentation can evolve in one repository.
 
-**[Try the interactive playground](https://content-types-lite-demo.netlify.app/playground)** · **[Read the live documentation](https://content-types-lite-demo.netlify.app/docs)**
+**[Try the live playground](https://content-types-lite-demo.netlify.app/playground) · [Read the interactive docs](https://content-types-lite-demo.netlify.app/docs) · [Install from npm](https://www.npmjs.com/package/content-types-lite)**
 
-## Why content-types-lite?
+## What is included
 
-- Zero runtime dependencies
-- Literal TypeScript types derived from one source of truth
-- ESM and CommonJS builds
-- Root and tree-shakeable subpath exports
-- Safe parsing and formatting of header parameters
-- Wildcard and structured-suffix matching
-- IANA-registered values with clearly named legacy aliases
+| Workspace                     | Purpose                                                                       | Documentation                                           |
+| ----------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `packages/content-types-lite` | Published ESM/CommonJS package with constants and HTTP Content-Type utilities | [Package README](packages/content-types-lite/README.md) |
+| `apps/web`                    | React 19 and TanStack Start documentation site and interactive playground     | [Web README](apps/web/README.md)                        |
 
-## Install
+The web app declares `content-types-lite` with pnpm's `workspace:*` protocol. Its playground and tests therefore use the package built from this checkout instead of a separately installed npm release.
+
+## Use the package
+
+Install the published package in an application:
 
 ```sh
-npm install content-types-lite
+pnpm add content-types-lite
 ```
 
-Requires Node.js 18.17 or newer when used in Node. The ESM build also works in modern browsers and bundlers.
-
-## Quick start
+Parse, normalize, format, and match Content-Type values:
 
 ```ts
-import contentTypes, {
-    JSON,
-    formatContentType,
-    isJsonLike,
-    matchesMediaType,
-    parseContentType,
-} from 'content-types-lite';
+import {
+  JSON,
+  formatContentType,
+  matchesMediaType,
+  parseContentType,
+  withCharset,
+} from "content-types-lite";
 
-JSON; // 'application/json'
-contentTypes.PDF; // 'application/pdf'
-
-formatContentType(JSON, { charset: 'utf-8' });
-// 'application/json; charset=utf-8'
-
-parseContentType('Application/Problem+JSON; charset="utf-8"');
-// { type: 'application/problem+json', parameters: { charset: 'utf-8' } }
-
-isJsonLike('application/problem+json'); // true
-matchesMediaType('application/problem+json', 'application/*+json'); // true
+withCharset(JSON); // "application/json; charset=utf-8"
+parseContentType('Text/HTML; Charset="utf-8"');
+// { type: "text/html", parameters: { charset: "utf-8" } }
+formatContentType("application/problem+json", { charset: "utf-8" });
+matchesMediaType("application/problem+json", "application/*+json"); // true
 ```
 
-CommonJS is supported:
+The package also exposes focused entry points such as `content-types-lite/constants`, `/format`, `/guards`, `/match`, and `/parse`. See the [package API documentation](packages/content-types-lite/README.md) for constants, behavior, validation rules, CommonJS usage, and the complete public surface.
 
-```js
-const { JSON, withCharset } = require('content-types-lite');
+## Local development
 
-withCharset(JSON); // 'application/json; charset=utf-8'
-```
+Prerequisites:
 
-## Constants and types
-
-Named constants use literal types. The default export is a frozen object for compatibility with 1.x.
-
-```ts
-import contentTypes, { type ContentTypeName, type MediaType, JSON } from 'content-types-lite';
-
-const name: ContentTypeName = 'JSON';
-const value: MediaType = JSON;
-
-contentTypes[name]; // inferred as 'application/json' | ...
-```
-
-`ContentType` remains as a deprecated alias of `ContentTypeName` for compatibility.
-
-The collection includes common text, structured data, multipart, document, archive, image, audio, video, and font types. Browse the typed `contentTypes` object in your editor for the complete list.
-
-### Canonical and legacy values
-
-Canonical constants follow the [IANA Media Types registry](https://www.iana.org/assignments/media-types/media-types.xhtml):
-
-| Constant   | Value                     |
-| ---------- | ------------------------- |
-| `YAML`     | `application/yaml`        |
-| `MSGPACK`  | `application/vnd.msgpack` |
-| `PROTOBUF` | `application/protobuf`    |
-
-Older values remain available when integrating with systems that require them:
-
-| Constant          | Value                    |
-| ----------------- | ------------------------ |
-| `YAML_LEGACY`     | `application/x-yaml`     |
-| `MSGPACK_LEGACY`  | `application/x-msgpack`  |
-| `PROTOBUF_LEGACY` | `application/x-protobuf` |
-| `NDJSON`          | `application/x-ndjson`   |
-
-## Formatting
-
-```ts
-import { formatContentType, normalizeContentType, withCharset } from 'content-types-lite/format';
-
-withCharset('text/html');
-// 'text/html; charset=utf-8'
-
-formatContentType('text/plain', { title: 'hello world' });
-// 'text/plain; title="hello world"'
-
-normalizeContentType('Text/HTML; Charset="utf-8"');
-// 'text/html; charset=utf-8'
-```
-
-Invalid names, media types, and control characters throw `TypeError` during formatting. This prevents malformed values and header injection.
-
-## Parsing
-
-```ts
-import { getMediaType, parseContentType } from 'content-types-lite/parse';
-
-parseContentType('text/html; charset=utf-8');
-// { type: 'text/html', parameters: { charset: 'utf-8' } }
-
-getMediaType('Text/HTML; Charset=UTF-8');
-// 'text/html'
-
-parseContentType('invalid');
-// null
-```
-
-Parsing is strict and side-effect free. Duplicate parameters and malformed quoted strings return `null`.
-
-## Matching and guards
-
-```ts
-import { isJsonLike, isTextual } from 'content-types-lite/guards';
-import { matchesMediaType } from 'content-types-lite/match';
-
-matchesMediaType('image/avif', 'image/*'); // true
-matchesMediaType('application/problem+json', 'application/*+json'); // true
-isJsonLike('application/vnd.api+json'); // true
-isTextual('application/yaml'); // true
-```
-
-Available guards are `isContentType`, `isJsonLike`, `isXmlLike`, `isTextual`, `isImage`, `isAudio`, and `isVideo`.
-
-## Multipart form data
-
-In browsers, do not manually set `Content-Type: multipart/form-data` when sending a `FormData` body. Let `fetch` or `XMLHttpRequest` generate the header so its required boundary matches the encoded body.
-
-The constant is intended for parsing, matching, server-side generation where a boundary is supplied separately, and integrations that explicitly require the bare media type.
-
-## Package scope
-
-This package intentionally does not infer a media type from a filename or inspect file contents. Use a comprehensive MIME database or file-signature detector for those jobs. `content-types-lite` focuses on common HTTP values and correct header handling.
-
-## Entry points and compatibility
-
-| Import                         | Purpose                                  |
-| ------------------------------ | ---------------------------------------- |
-| `content-types-lite`           | Constants, types, and all public helpers |
-| `content-types-lite/constants` | Constants and literal types only         |
-| `content-types-lite/format`    | Formatting and normalization             |
-| `content-types-lite/parse`     | Strict header parsing                    |
-| `content-types-lite/match`     | Exact, wildcard, and suffix matching     |
-| `content-types-lite/guards`    | Category and structured-format guards    |
-
-The package supports Node.js 18.17 or newer, ESM and CommonJS consumers, modern browser bundlers, and TypeScript. It has no runtime dependencies and marks its modules as side-effect free. Subpath imports can keep consumers from importing APIs they do not use.
-
-## Configuration
-
-The package requires no environment variables, accounts, network services, persistent storage, or initialization. Import the root entry point for convenience or a documented subpath to limit the API surface visible to a module. Charset and other header parameters are supplied explicitly to the formatting helpers.
-
-## Versioning and safety
-
-Review [CHANGELOG.md](CHANGELOG.md) before upgrading. Compatibility aliases are retained when practical and marked deprecated in the public types before removal.
-
-Parsing and validation only establish that a header is syntactically valid or belongs to this package's curated set. They do not prove that a payload matches its declared media type. Treat headers from untrusted clients as untrusted input, enforce size limits, and validate the payload with format-appropriate tooling. Report security concerns through [SECURITY.md](SECURITY.md).
-
-## Development
-
-Package consumers can use Node.js 18.17 or newer. Contributors need Node.js 20 or newer because the current Are the Types Wrong? development tool requires it; the repository's `.nvmrc` and `.node-version` select Node.js 22. Use the repository-selected version when running the full validation sequence.
+- Node.js 24 (selected by `.node-version` and `.nvmrc`)
+- pnpm 11.7.0
 
 ```sh
 git clone https://github.com/montasim/content-types-lite.git
 cd content-types-lite
-npm ci
-npm run check
-npm run attw
+pnpm install
+pnpm dev
 ```
 
-`npm run check` runs linting, formatting, static type checks, runtime tests, public type tests, builds, and package validation.
+The root development command builds the local package and starts the web app at [http://localhost:3000](http://localhost:3000). No environment variables, accounts, or external services are required.
 
-### Commands
+## Workspace commands
 
-| Command                | Purpose                                                        |
-| ---------------------- | -------------------------------------------------------------- |
-| `npm run build`        | Build every ESM/CommonJS entry point and declaration file      |
-| `npm run dev`          | Rebuild package output in watch mode                           |
-| `npm run typecheck`    | Type-check source without emitting files                       |
-| `npm test`             | Build, run ESM/CommonJS runtime tests, and verify public types |
-| `npm run lint`         | Check source and configuration with ESLint                     |
-| `npm run format`       | Verify Prettier formatting                                     |
-| `npm run publint`      | Validate npm package metadata and exports                      |
-| `npm run size`         | Enforce the repository's package-size budget                   |
-| `npm run test:package` | Smoke-test the packed public surface                           |
-| `npm run attw`         | Validate type resolution with Are the Types Wrong?             |
-| `npm run check`        | Run the complete quality and package-validation sequence       |
-| `npm run clean`        | Remove generated build output                                  |
+Run these from the repository root:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and media-type inclusion rules.
+| Command              | Purpose                                                     |
+| -------------------- | ----------------------------------------------------------- |
+| `pnpm dev`           | Build the package and start the web app on port 3000        |
+| `pnpm build`         | Build the npm package, then create the production web build |
+| `pnpm build:package` | Build ESM, CommonJS, and declaration outputs                |
+| `pnpm build:web`     | Build the package and production website                    |
+| `pnpm test`          | Run the package runtime and public-type tests               |
+| `pnpm test:web`      | Run the web workspace's playground tests                    |
+| `pnpm check:package` | Run the package's complete validation pipeline              |
+| `pnpm check:web`     | Build the package, then validate and build the website      |
+| `pnpm check`         | Validate both workspaces                                    |
+| `pnpm format`        | Format workspaces that provide a write-mode formatter       |
+| `pnpm format:check`  | Check formatting across both workspaces                     |
 
-Use [GitHub Issues](https://github.com/montasim/content-types-lite/issues) for reproducible bugs and focused API proposals.
+## Repository layout
 
-The repository provides dedicated contribution and security policies but does not currently include a separate `CODE_OF_CONDUCT.md`. Keep discussion technical and respectful, and follow [CONTRIBUTING.md](CONTRIBUTING.md) for proposed media-type additions.
+```text
+.
+├── apps/
+│   └── web/                       # TanStack Start site and playground
+├── packages/
+│   └── content-types-lite/        # Published package, tests, and package docs
+├── .github/workflows/             # Workspace CI and npm publishing
+├── netlify.toml                   # Monorepo-aware website deployment
+├── package.json                   # Root command orchestration
+└── pnpm-workspace.yaml            # Workspace discovery and build policy
+```
 
-## Documentation map
+The dependency direction is one-way: `apps/web` consumes `packages/content-types-lite`; the publishable package does not depend on the application. The package remains runtime dependency-free.
 
-- [Live API documentation](https://content-types-lite-demo.netlify.app/docs)
-- [Interactive header playground](https://content-types-lite-demo.netlify.app/playground)
-- [Constants and types](#constants-and-types)
-- [Formatting](#formatting), [parsing](#parsing), and [matching/guards](#matching-and-guards)
-- [Package entry points](#entry-points-and-compatibility)
-- [Release history](CHANGELOG.md)
-- [Contribution guide](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+## Package scope and compatibility
 
-## Release status
+`content-types-lite` provides a curated set of common HTTP media-type constants and utilities for parsing, formatting, validation, and wildcard matching. It does not infer types from filenames, inspect file contents, or replace a comprehensive MIME database.
 
-The package is published on npm. It declares Node.js 18.17 or newer; CI runs runtime tests on Node.js 20, 22, and 24 and separately validates formatting, linting, types, package size, exports, and the packed artifact. GitHub releases verify that the release tag matches `package.json`, re-run the full checks and type-resolution audit, and publish with npm provenance.
+The package supports Node.js 18.17 or newer and ships ESM, CommonJS, and TypeScript declarations. Repository-wide web development uses Node.js 24 because the current web toolchain requires it. CI additionally runs the package tests on Node.js 20, 22, and 24.
 
-## Support
+When sending browser `FormData`, let the browser generate the `multipart/form-data` header and boundary. A manually supplied bare value can produce an invalid request body/header combination.
 
-If this project has been useful, you can support its continued maintenance:
+## Quality and release workflow
 
-[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+CI installs the frozen pnpm lockfile, runs the full package pipeline, and checks the web workspace's linting, types, tests, formatting, and production build. The package pipeline also validates the packed API with Publint, Are the Types Wrong, size limits, CommonJS/ESM consumers, and public TypeScript types.
 
-Funding is optional and helps maintain standards research, compatibility tests, documentation, and publishing infrastructure.
+Package releases use tags in the form `content-types-lite-vX.Y.Z`. The publish workflow verifies the tag against `packages/content-types-lite/package.json` before publishing that workspace to npm with provenance. Release notes are maintained in the [package changelog](packages/content-types-lite/CHANGELOG.md).
 
-## Author
+## Deployment
 
-Created and maintained by [Mohammad Montasim-Al-Mamun Shuvo](https://github.com/montasim).
+The root [Netlify configuration](netlify.toml) runs `pnpm build:web` and publishes `apps/web/dist/client`. TanStack Start SSR and server functions use the official Netlify Vite integration. Local Netlify development listens on port 8888 and proxies to the Vite server on port 3000.
 
-## License
+The deployed site is [content-types-lite-demo.netlify.app](https://content-types-lite-demo.netlify.app). It does not require application secrets or a backing service; playground operations run locally through the package code bundled with the site.
 
-[MIT](LICENSE) © Mohammad Montasim-Al-Mamun Shuvo
+## Contributing, support, and security
+
+Issues and focused pull requests are welcome. Read the [contribution guide](packages/content-types-lite/CONTRIBUTING.md) for setup, tests, and media-type inclusion criteria. Use [GitHub Issues](https://github.com/montasim/content-types-lite/issues) for reproducible bugs and feature requests.
+
+Report vulnerabilities privately according to the [security policy](packages/content-types-lite/SECURITY.md), not through a public issue. Optional support through [SupportKori](https://www.supportkori.com/montasim) helps fund ongoing maintenance.
+
+## Author and license
+
+Created and maintained by [Mohammad Montasim-Al-Mamun Shuvo](https://github.com/montasim). Licensed under the [MIT License](LICENSE).

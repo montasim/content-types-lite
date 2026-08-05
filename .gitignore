@@ -1,10 +1,23 @@
 # Dependencies
 node_modules/
+/.pnp
+.pnp.*
 
-# Build outputs
+# Testing
+coverage/
+*.lcov
+.nyc_output/
+
+# TanStack Start, Vite, and package builds
+.output/
 dist/
 build/
+.tanstack/
+.vite/
 *.tsbuildinfo
+
+# Package artifacts
+*.tgz
 
 # Logs
 *.log
@@ -13,30 +26,29 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Other package-manager lock files (this project commits package-lock.json)
-pnpm-lock.yaml
-yarn.lock
-bun.lockb
+# Environment files
+.env
+.env*.local
 
-# Editor directories and files
-.vscode/
+# Netlify
+.netlify/
+
+# Generated routes
+routeTree.gen.ts
+
+# Editors and operating systems
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
-.DS_Store
 *.swp
 *.swo
 *~
-
-# Testing
-coverage/
-.nyc_output/
-
-# Package files
-*.tgz
-
-# Environment files
-.env
-.env.local
-.env.*.local
-
-# OS files
+.DS_Store
 Thumbs.db
+
+# Caches and temporary files
+.cache/
+.parcel-cache/
+*.tmp
+*.temp

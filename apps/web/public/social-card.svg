@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F7F8FC"/>
+  <circle cx="1030" cy="90" r="310" fill="#E4EAFF"/>
+  <rect x="72" y="66" width="54" height="54" rx="14" fill="#315EE8"/>
+  <path d="M84 84h11v5h-6v10h6v5H84V84Z" fill="white"/>
+  <path d="m101 80 4 2-12 25-4-2 12-25Z" fill="#9FE5C7"/>
+  <path d="M101 84h13v5h-4v15h-5V89h-4v-5Z" fill="white"/>
+  <text x="143" y="101" fill="#121A2E" font-family="Arial, sans-serif" font-size="26" font-weight="700">content-types-lite</text>
+  <text x="72" y="250" fill="#121A2E" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-4">HTTP content types,</text>
+  <text x="72" y="334" fill="#315EE8" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-4">handled correctly.</text>
+  <text x="76" y="405" fill="#536079" font-family="Arial, sans-serif" font-size="24">Type-safe constants · parsing · formatting · matching · guards</text>
+  <rect x="72" y="469" width="572" height="82" rx="14" fill="#121A2E"/>
+  <text x="102" y="519" fill="#9FE5C7" font-family="monospace" font-size="22">npm install content-types-lite</text>
+  <rect x="770" y="176" width="360" height="284" rx="24" fill="#121A2E"/>
+  <rect x="800" y="213" width="300" height="58" rx="10" fill="#1A2744"/>
+  <text x="822" y="249" fill="#83A5FF" font-family="monospace" font-size="17">application/problem+json</text>
+  <rect x="800" y="292" width="300" height="120" rx="10" fill="#1A2744"/>
+  <text x="822" y="329" fill="#7D8BAA" font-family="monospace" font-size="13">MEDIA TYPE</text>
+  <text x="822" y="363" fill="#9FE5C7" font-family="monospace" font-size="15">charset: utf-8</text>
+  <circle cx="1088" cy="196" r="6" fill="#38D39F"/>
+</svg>

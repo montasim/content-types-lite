@@ -1,147 +1,40 @@
 {
-    "name": "content-types-lite",
-    "version": "1.9.0",
-    "description": "Tiny, type-safe HTTP media type constants and utilities for parsing, formatting, matching, and validation",
-    "type": "module",
-    "main": "./dist/index.cjs",
-    "module": "./dist/index.js",
-    "types": "./dist/index.d.ts",
-    "exports": {
-        ".": {
-            "import": {
-                "types": "./dist/index.d.ts",
-                "default": "./dist/index.js"
-            },
-            "require": {
-                "types": "./dist/index.d.cts",
-                "default": "./dist/index.cjs"
-            }
-        },
-        "./constants": {
-            "import": {
-                "types": "./dist/constants.d.ts",
-                "default": "./dist/constants.js"
-            },
-            "require": {
-                "types": "./dist/constants.d.cts",
-                "default": "./dist/constants.cjs"
-            }
-        },
-        "./format": {
-            "import": {
-                "types": "./dist/format.d.ts",
-                "default": "./dist/format.js"
-            },
-            "require": {
-                "types": "./dist/format.d.cts",
-                "default": "./dist/format.cjs"
-            }
-        },
-        "./guards": {
-            "import": {
-                "types": "./dist/guards.d.ts",
-                "default": "./dist/guards.js"
-            },
-            "require": {
-                "types": "./dist/guards.d.cts",
-                "default": "./dist/guards.cjs"
-            }
-        },
-        "./match": {
-            "import": {
-                "types": "./dist/match.d.ts",
-                "default": "./dist/match.js"
-            },
-            "require": {
-                "types": "./dist/match.d.cts",
-                "default": "./dist/match.cjs"
-            }
-        },
-        "./parse": {
-            "import": {
-                "types": "./dist/parse.d.ts",
-                "default": "./dist/parse.js"
-            },
-            "require": {
-                "types": "./dist/parse.d.cts",
-                "default": "./dist/parse.cjs"
-            }
-        },
-        "./package.json": "./package.json"
-    },
-    "files": [
-        "dist",
-        "CHANGELOG.md",
-        "README.md",
-        "LICENSE"
-    ],
-    "sideEffects": false,
-    "engines": {
-        "node": ">=18.17"
-    },
-    "scripts": {
-        "build": "tsup",
-        "dev": "tsup --watch",
-        "clean": "tsup --clean",
-        "typecheck": "tsc --noEmit",
-        "test": "npm run build && node --test test/*.test.js test/*.test.cjs && npm run test:types",
-        "test:types": "tsc --noEmit -p test/types/tsconfig.json",
-        "test:package": "node scripts/test-package.mjs",
-        "lint": "eslint .",
-        "format": "prettier --check .",
-        "format:fix": "prettier --write .",
-        "publint": "publint --pack=false --strict",
-        "size": "node scripts/check-size.mjs",
-        "attw": "attw --pack . --profile node16",
-        "check": "npm run lint && npm run format && npm run typecheck && npm test && npm run publint && npm run size && npm run test:package",
-        "prepack": "npm run build",
-        "prepublishOnly": "npm run check && npm run attw"
-    },
-    "keywords": [
-        "content-type",
-        "content-types",
-        "mime",
-        "mime-type",
-        "media-type",
-        "http",
-        "headers",
-        "typescript",
-        "constants",
-        "parser",
-        "formatter",
-        "validation",
-        "content-negotiation",
-        "json",
-        "xml",
-        "zero-dependency",
-        "esm",
-        "commonjs"
-    ],
-    "author": {
-        "name": "Mohammad Montasim-Al-Mamun Shuvo",
-        "email": "montasimmamun@gmail.com",
-        "url": "https://montasim-dev.web.app/"
-    },
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/montasim/content-types-lite.git"
-    },
-    "bugs": {
-        "url": "https://github.com/montasim/content-types-lite/issues"
-    },
-    "homepage": "https://content-types-lite-demo.netlify.app",
-    "publishConfig": {
-        "access": "public",
-        "provenance": true
-    },
-    "devDependencies": {
-        "@arethetypeswrong/cli": "^0.18.2",
-        "eslint": "^9.39.0",
-        "prettier": "^3.6.2",
-        "publint": "^0.3.15",
-        "tsup": "^8.5.0",
-        "typescript": "^5.9.3",
-        "typescript-eslint": "^8.46.1"
-    }
+  "name": "content-types-lite-workspace",
+  "version": "2.0.0",
+  "private": true,
+  "description": "content-types-lite library and interactive documentation workspace.",
+  "license": "MIT",
+  "homepage": "https://content-types-lite-demo.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/montasim/content-types-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/montasim/content-types-lite/issues"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm dev:web",
+    "dev:web": "pnpm --filter content-types-lite build && pnpm --filter @content-types-lite/web dev",
+    "build": "pnpm --filter content-types-lite build && pnpm --filter @content-types-lite/web build",
+    "build:package": "pnpm --filter content-types-lite build",
+    "build:web": "pnpm --filter content-types-lite build && pnpm --filter @content-types-lite/web build",
+    "check": "pnpm check:package && pnpm check:web",
+    "check:package": "pnpm --filter content-types-lite check",
+    "check:web": "pnpm --filter content-types-lite build && pnpm --filter @content-types-lite/web check",
+    "test": "pnpm --filter content-types-lite test",
+    "test:web": "pnpm --filter @content-types-lite/web test",
+    "format": "pnpm --recursive --if-present format",
+    "format:check": "pnpm --recursive --if-present format:check",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.1",
+    "@commitlint/config-conventional": "21.2.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.3.0"
+  }
 }
