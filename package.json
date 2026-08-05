@@ -4,7 +4,7 @@
   "private": true,
   "description": "content-types-lite library and interactive documentation workspace.",
   "license": "MIT",
-  "homepage": "https://content-types-lite-demo.netlify.app",
+  "homepage": "https://content-types-lite.netlify.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/montasim/content-types-lite.git"

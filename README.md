@@ -7,7 +7,7 @@
 
 A pnpm monorepo for the zero-dependency `content-types-lite` TypeScript package and its interactive TanStack Start documentation and playground. Keeping both workspaces together means the website exercises the local package on every check and build, so implementation, examples, and documentation can evolve in one repository.
 
-**[Try the live playground](https://content-types-lite-demo.netlify.app/playground) · [Read the interactive docs](https://content-types-lite-demo.netlify.app/docs) · [Install from npm](https://www.npmjs.com/package/content-types-lite)**
+**[Try the live playground](https://content-types-lite.netlify.app/playground) · [Read the interactive docs](https://content-types-lite.netlify.app/docs) · [Install from npm](https://www.npmjs.com/package/content-types-lite)**
 
 ## What is included
 
@@ -114,7 +114,7 @@ Package releases use tags in the form `content-types-lite-vX.Y.Z`. The publish w
 
 The root [Netlify configuration](netlify.toml) runs `pnpm build:web` and publishes `apps/web/dist/client`. TanStack Start SSR and server functions use the official Netlify Vite integration. Local Netlify development listens on port 8888 and proxies to the Vite server on port 3000.
 
-The deployed site is [content-types-lite-demo.netlify.app](https://content-types-lite-demo.netlify.app). It does not require application secrets or a backing service; playground operations run locally through the package code bundled with the site.
+The deployed site is [content-types-lite.netlify.app](https://content-types-lite.netlify.app). It does not require application secrets or a backing service; playground operations run locally through the package code bundled with the site.
 
 ## Contributing, support, and security
 

@@ -36,12 +36,14 @@ jobs:
         node-version: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.7.0
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: npm install --ignore-scripts --no-package-lock
+        working-directory: packages/content-types-lite
+      - run: npm run build
+        working-directory: packages/content-types-lite
+      - run: node --test test/*.test.js test/*.test.cjs
+        working-directory: packages/content-types-lite
+      - run: npm run test:types
+        working-directory: packages/content-types-lite

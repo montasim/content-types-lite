@@ -6,7 +6,7 @@
 
 The official interactive website and documentation for [`content-types-lite`](https://github.com/montasim/content-types-lite): tiny, type-safe HTTP media type constants and focused utilities for parsing, formatting, matching, and validating `Content-Type` headers.
 
-**Live site:** [content-types-lite-demo.netlify.app](https://content-types-lite-demo.netlify.app)
+**Live site:** [content-types-lite.netlify.app](https://content-types-lite.netlify.app)
 
 ## What is included
 

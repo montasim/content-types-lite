@@ -8,5 +8,10 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 
+minimumReleaseAgeExclude:
+  - '@tanstack/router-cli@1.167.22'
+  - '@tanstack/router-core@1.171.16'
+  - '@tanstack/router-generator@1.167.22'
+
 overrides:
   baseline-browser-mapping: 2.11.8
