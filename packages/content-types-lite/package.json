@@ -1,0 +1,148 @@
+{
+    "name": "content-types-lite",
+    "version": "1.9.0",
+    "description": "Tiny, type-safe HTTP media type constants and utilities for parsing, formatting, matching, and validation",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
+        },
+        "./constants": {
+            "import": {
+                "types": "./dist/constants.d.ts",
+                "default": "./dist/constants.js"
+            },
+            "require": {
+                "types": "./dist/constants.d.cts",
+                "default": "./dist/constants.cjs"
+            }
+        },
+        "./format": {
+            "import": {
+                "types": "./dist/format.d.ts",
+                "default": "./dist/format.js"
+            },
+            "require": {
+                "types": "./dist/format.d.cts",
+                "default": "./dist/format.cjs"
+            }
+        },
+        "./guards": {
+            "import": {
+                "types": "./dist/guards.d.ts",
+                "default": "./dist/guards.js"
+            },
+            "require": {
+                "types": "./dist/guards.d.cts",
+                "default": "./dist/guards.cjs"
+            }
+        },
+        "./match": {
+            "import": {
+                "types": "./dist/match.d.ts",
+                "default": "./dist/match.js"
+            },
+            "require": {
+                "types": "./dist/match.d.cts",
+                "default": "./dist/match.cjs"
+            }
+        },
+        "./parse": {
+            "import": {
+                "types": "./dist/parse.d.ts",
+                "default": "./dist/parse.js"
+            },
+            "require": {
+                "types": "./dist/parse.d.cts",
+                "default": "./dist/parse.cjs"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "CHANGELOG.md",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": false,
+    "engines": {
+        "node": ">=18.17"
+    },
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "clean": "tsup --clean",
+        "typecheck": "tsc --noEmit",
+        "test": "pnpm build && node --test test/*.test.js test/*.test.cjs && pnpm test:types",
+        "test:types": "tsc --noEmit -p test/types/tsconfig.json",
+        "test:package": "node scripts/test-package.mjs",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "publint": "publint --pack=false --strict",
+        "size": "node scripts/check-size.mjs",
+        "attw": "attw --pack . --profile node16",
+        "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm publint && pnpm size && pnpm test:package && pnpm attw",
+        "prepack": "pnpm build",
+        "prepublishOnly": "pnpm check"
+    },
+    "keywords": [
+        "content-type",
+        "content-types",
+        "mime",
+        "mime-type",
+        "media-type",
+        "http",
+        "headers",
+        "typescript",
+        "constants",
+        "parser",
+        "formatter",
+        "validation",
+        "content-negotiation",
+        "json",
+        "xml",
+        "zero-dependency",
+        "esm",
+        "commonjs"
+    ],
+    "author": {
+        "name": "Mohammad Montasim-Al-Mamun Shuvo",
+        "email": "montasimmamun@gmail.com",
+        "url": "https://montasim-dev.web.app/"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/montasim/content-types-lite.git",
+        "directory": "packages/content-types-lite"
+    },
+    "bugs": {
+        "url": "https://github.com/montasim/content-types-lite/issues"
+    },
+    "homepage": "https://content-types-lite-demo.netlify.app",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "devDependencies": {
+        "@arethetypeswrong/cli": "^0.18.2",
+        "eslint": "^9.39.0",
+        "prettier": "^3.6.2",
+        "publint": "^0.3.15",
+        "tsup": "^8.5.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.46.1"
+    }
+}

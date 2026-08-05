@@ -7,8 +7,8 @@ Thank you for helping improve `content-types-lite`.
 ```sh
 git clone https://github.com/montasim/content-types-lite.git
 cd content-types-lite
-npm ci
-npm run check
+pnpm install
+pnpm check:package
 ```
 
 Node.js 18.17 or newer is required.
@@ -36,8 +36,8 @@ This package is curated rather than comprehensive. A type should be broadly usef
 
 ## Pull request checklist
 
-- [ ] `npm run check` passes.
-- [ ] `npm run attw` passes.
+- [ ] `pnpm check:package` passes.
+- [ ] Public package behavior is covered by runtime or type tests.
 - [ ] Public behavior and types are tested.
 - [ ] Documentation and changelog are updated.
 - [ ] No unrelated generated or editor files are included.

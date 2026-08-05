@@ -1,0 +1,19 @@
+{
+  "packages/content-types-lite/**/*.{js,ts,mjs,cjs,mts}": [
+    "pnpm --filter content-types-lite exec eslint --fix",
+    "pnpm --filter content-types-lite exec prettier --write"
+  ],
+  "packages/content-types-lite/**/*.{json,md}": [
+    "pnpm --filter content-types-lite exec prettier --write"
+  ],
+  "apps/web/**/*.{js,jsx,ts,tsx}": [
+    "pnpm --filter @content-types-lite/web exec eslint --fix",
+    "pnpm --filter @content-types-lite/web exec prettier --write"
+  ],
+  "apps/web/**/*.{json,css,md}": [
+    "pnpm --filter @content-types-lite/web exec prettier --write"
+  ],
+  "{*.{js,mjs,json,md},.vscode/*.json}": [
+    "pnpm --filter @content-types-lite/web exec prettier --write"
+  ]
+}

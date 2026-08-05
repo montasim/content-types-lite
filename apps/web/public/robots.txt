@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://content-types-lite-demo.netlify.app/sitemap.xml
