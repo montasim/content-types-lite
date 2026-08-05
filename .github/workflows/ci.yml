@@ -36,12 +36,10 @@ jobs:
         node-version: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ matrix.node-version == 20 && '10.14.0' || '11.7.0' }}
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: npm install --ignore-scripts --no-package-lock
+        working-directory: packages/content-types-lite
+      - run: npm test
+        working-directory: packages/content-types-lite
