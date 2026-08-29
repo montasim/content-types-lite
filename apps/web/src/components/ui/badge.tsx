@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-md border px-2 py-1 font-mono text-[10px] leading-none font-medium whitespace-nowrap',
+  'inline-flex items-center rounded-md border px-2 py-1 font-mono text-[11px] leading-none font-medium whitespace-nowrap',
   {
     variants: {
       variant: {

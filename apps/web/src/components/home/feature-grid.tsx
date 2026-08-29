@@ -51,15 +51,17 @@ export function FeatureGrid() {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-mono text-[9px] font-semibold tracking-[0.14em] text-primary uppercase">
+                <p className="font-mono text-xs leading-4 font-semibold tracking-[0.12em] text-primary uppercase">
                   {feature.path}
                 </p>
-                <h3 className="mt-2 text-lg font-bold tracking-tight">{feature.title}</h3>
+                <h3 className="mt-2 text-lg leading-7 font-bold tracking-[-0.015em]">
+                  {feature.title}
+                </h3>
               </div>
-              <p className="col-start-2 mt-5 text-sm leading-7 text-muted-foreground">
+              <p className="col-start-2 mt-5 text-sm leading-6 text-muted-foreground">
                 {feature.description}
               </p>
-              <code className="col-start-2 mt-6 self-end overflow-x-auto font-mono text-[10px] whitespace-nowrap text-muted-foreground">
+              <code className="col-start-2 mt-6 self-end overflow-x-auto font-mono text-xs leading-5 whitespace-nowrap text-muted-foreground">
                 {feature.signature}
               </code>
             </article>

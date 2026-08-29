@@ -33,7 +33,7 @@ export function InstallCommand({ className }: InstallCommandProps) {
             role="tab"
             aria-selected={manager.id === selected.id}
             className={cn(
-              'relative h-10 cursor-pointer font-mono text-[10px] font-semibold transition-colors',
+              'relative h-10 cursor-pointer font-mono text-xs leading-none font-semibold transition-colors',
               manager.id === selected.id
                 ? 'bg-white text-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary'
                 : 'text-muted-foreground hover:text-foreground'
@@ -46,7 +46,7 @@ export function InstallCommand({ className }: InstallCommandProps) {
       </div>
       <div className="flex min-h-16 items-center gap-3 px-3 pl-4 sm:px-4">
         <Terminal className="size-4 shrink-0 text-primary" aria-hidden="true" />
-        <code className="min-w-0 flex-1 overflow-x-auto py-4 font-mono text-[11px] whitespace-nowrap sm:text-xs">
+        <code className="min-w-0 flex-1 overflow-x-auto py-4 font-mono text-xs leading-6 whitespace-nowrap">
           {selected.command}
         </code>
         <Button

@@ -4,7 +4,7 @@ export function HeaderWorkbench() {
   return (
     <div className="relative mx-auto w-full max-w-xl lg:mx-0">
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-code text-slate-200 shadow-[0_32px_80px_-28px_rgba(17,27,58,0.65)] after:absolute after:inset-y-6 after:-right-px after:w-px after:bg-gradient-to-b after:from-transparent after:via-blue-400 after:to-transparent">
-        <div className="flex h-12 items-center justify-between border-b border-white/10 px-4 font-mono text-[9px] text-slate-500">
+        <div className="flex h-12 items-center justify-between border-b border-white/10 px-4 font-mono text-xs leading-4 text-slate-400">
           <div className="flex gap-1.5" aria-hidden="true">
             <span className="size-1.5 rounded-full bg-slate-600" />
             <span className="size-1.5 rounded-full bg-slate-600" />
@@ -15,8 +15,8 @@ export function HeaderWorkbench() {
         </div>
 
         <div className="p-5 sm:p-7">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-slate-500">RAW HEADER</p>
-          <div className="mt-4 flex flex-wrap items-center gap-y-2 font-mono text-xs leading-7 sm:text-sm">
+          <p className="font-mono text-xs leading-4 tracking-[0.12em] text-slate-400">RAW HEADER</p>
+          <div className="mt-4 flex flex-wrap items-center gap-y-2 font-mono text-xs leading-6 sm:text-sm">
             <span className="rounded-l-md bg-blue-500/15 px-2.5 py-1.5 text-blue-300">
               application/problem+json
             </span>
@@ -30,18 +30,24 @@ export function HeaderWorkbench() {
         <div className="m-4 mt-0 rounded-xl border border-white/10 bg-code-raised p-5 sm:m-5 sm:mt-0">
           <div className="grid gap-5 sm:grid-cols-[1.25fr_1fr]">
             <div>
-              <p className="font-mono text-[9px] tracking-[0.18em] text-slate-500">MEDIA TYPE</p>
-              <code className="mt-2 block text-xs text-blue-300">application/problem+json</code>
+              <p className="font-mono text-xs leading-4 tracking-[0.12em] text-slate-400">
+                MEDIA TYPE
+              </p>
+              <code className="mt-2 block text-xs leading-5 text-blue-300">
+                application/problem+json
+              </code>
             </div>
             <div>
-              <p className="font-mono text-[9px] tracking-[0.18em] text-slate-500">PARAMETERS</p>
-              <code className="mt-2 block text-xs text-emerald-300">charset: utf-8</code>
+              <p className="font-mono text-xs leading-4 tracking-[0.12em] text-slate-400">
+                PARAMETERS
+              </p>
+              <code className="mt-2 block text-xs leading-5 text-emerald-300">charset: utf-8</code>
             </div>
           </div>
           <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
             <Badge className="border-blue-400/20 bg-blue-400/10 text-blue-300">JSON-like</Badge>
             <Badge className="border-blue-400/20 bg-blue-400/10 text-blue-300">Textual</Badge>
-            <span className="ml-auto self-center font-mono text-[9px] text-emerald-300">
+            <span className="ml-auto self-center font-mono text-xs leading-4 text-emerald-300">
               parsed safely
             </span>
           </div>

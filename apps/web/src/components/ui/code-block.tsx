@@ -20,7 +20,7 @@ export function CodeBlock({ code, label = 'TypeScript', className }: CodeBlockPr
         className
       )}
     >
-      <div className="flex h-11 items-center justify-between border-b border-white/10 px-4 font-mono text-[10px] text-muted-foreground">
+      <div className="flex h-11 items-center justify-between border-b border-white/10 px-4 font-mono text-xs leading-5 text-muted-foreground">
         <span>{label}</span>
         <Button
           type="button"
@@ -33,7 +33,7 @@ export function CodeBlock({ code, label = 'TypeScript', className }: CodeBlockPr
           {copied ? 'Copied' : 'Copy'}
         </Button>
       </div>
-      <pre className="overflow-x-auto p-5 text-[11px] leading-7 text-slate-200 sm:p-6 sm:text-xs">
+      <pre className="overflow-x-auto p-5 text-xs leading-6 text-slate-200 sm:p-6">
         <code>{code}</code>
       </pre>
     </div>
