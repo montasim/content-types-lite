@@ -45,7 +45,7 @@ export function SiteHeader() {
         <div className="hidden md:block">
           <Button asChild size="sm">
             <Link to="/docs" hash="install">
-              Install v{siteConfig.version}
+              Install latest
             </Link>
           </Button>
         </div>
