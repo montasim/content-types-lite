@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2, Code2 } from 'lucide-react';
 import { FeatureGrid } from '@/components/home/feature-grid';
 import { HeaderWorkbench } from '@/components/home/header-workbench';
 import { InstallCommand } from '@/components/home/install-command';
-import { PackageEcosystem } from '@/components/home/package-ecosystem';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/ui/code-block';
 import { siteConfig } from '@/data/site';
@@ -102,8 +101,6 @@ function HomePage() {
           <FeatureGrid />
         </div>
       </section>
-
-      <PackageEcosystem />
 
       <section className="border-y bg-secondary/70">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:py-28">
