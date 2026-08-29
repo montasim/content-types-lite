@@ -81,3 +81,51 @@
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
+
+body .sk-widget-btn {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 10%, transparent);
+  font-family: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+body .sk-widget-btn svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+}
+
+body .sk-widget-btn:hover {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+body .sk-widget-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  body .sk-widget-btn {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  body .sk-widget-iframe-container {
+    right: 16px;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    left: 16px;
+    width: auto;
+    max-width: none;
+    height: min(550px, calc(100svh - 102px));
+  }
+}
